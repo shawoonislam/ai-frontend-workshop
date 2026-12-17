@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --color-ink: #080b14;
+  --color-panel: #111827;
+  --color-panel2: #0d1322;
+  --color-line: #1f2a40;
+  --color-electric: #3b82f6;
+  --color-neon: #22d3ee;
+  --color-plasma: #8b5cf6;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #080b14;
+  color: #f1f5f9;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { font-family: var(--font-sans); }
+
+.font-bn { font-family: var(--font-bn); }
+
+::selection { background: rgba(59, 130, 246, 0.45); }
+
+* { scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }

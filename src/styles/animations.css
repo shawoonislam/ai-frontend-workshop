@@ -1,0 +1,31 @@
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes pulse-ring { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+@keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+@keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, .5); } 50% { box-shadow: 0 0 0 12px rgba(34, 211, 238, 0); } }
+@keyframes confetti-fall { 0% { transform: translateY(-40px) rotate(0); opacity: 1; } 100% { transform: translateY(560px) rotate(540deg); opacity: 0; } }
+@keyframes travel-x { 0% { left: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes drift { 0% { transform: translate(0,0); } 50% { transform: translate(30px,-20px); } 100% { transform: translate(0,0); } }
+
+.anim-float { animation: float-y 6s ease-in-out infinite; }
+.anim-spin-slow { animation: spin-slow 18s linear infinite; }
+.anim-glow { animation: glow-pulse 2s ease-out infinite; }
+.anim-dash { stroke-dasharray: 8 12; animation: dash 1.2s linear infinite; }
+.anim-drift { animation: drift 12s ease-in-out infinite; }
+.skeleton {
+  background: linear-gradient(90deg, rgba(51,65,85,.5) 0%, rgba(100,116,139,.6) 50%, rgba(51,65,85,.5) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+.scan-line { position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #22d3ee, transparent); box-shadow: 0 0 24px 6px rgba(34,211,238,.45); animation: scan 2.2s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
